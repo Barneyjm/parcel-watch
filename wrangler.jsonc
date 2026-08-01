@@ -1,0 +1,42 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "parcel-watch",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-06-01",
+  "observability": { "enabled": true },
+
+  "triggers": {
+    // 4 polls/day per open parcel. §3.
+    "crons": ["0 */6 * * *"]
+  },
+
+  "kv_namespaces": [
+    {
+      "binding": "PARCELS",
+      // `wrangler kv namespace create PARCELS` and paste the id here.
+      "id": "REPLACE_WITH_KV_NAMESPACE_ID",
+      "preview_id": "REPLACE_WITH_PREVIEW_KV_NAMESPACE_ID"
+    }
+  ],
+
+  "vars": {
+    "TRACKING_PROVIDER": "easypost",
+    "ALERT_EMAIL_TO": "",
+    "ALERT_EMAIL_FROM": "",
+    "STALL_HOURS_WARN": "72",
+    "STALL_HOURS_CRIT": "120",
+    "PAST_ETA_HOURS": "48",
+    "NEVER_SCANNED_HOURS": "48",
+    "ZOMBIE_DAYS": "45",
+    "MAX_ALERTS_PER_RUN": "20",
+    "DELIVERED_RETENTION_DAYS": "7",
+    "DRY_RUN": "true"
+  }
+
+  // Secrets, set with `wrangler secret put <NAME>`:
+  //   PRINTIFY_API_TOKEN      order enrichment
+  //   PRINTIFY_WEBHOOK_SECRET signature verification
+  //   TRACKING_API_KEY        provider auth
+  //   ALERT_WEBHOOK_URL       Slack/Discord sink
+  //   RESEND_API_KEY          email sink
+}

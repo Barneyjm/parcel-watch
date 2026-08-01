@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022"],
+    "module": "ES2022",
+    "moduleResolution": "bundler",
+    "types": ["@cloudflare/workers-types"],
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noUnusedLocals": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "resolveJsonModule": true
+  },
+  // `scripts/` runs on Node, not in the Worker runtime, and is checked
+  // separately by tsconfig.scripts.json — mixing both lib sets in one project
+  // makes `fetch`/`Response` ambiguous.
+  "include": ["src/**/*.ts", "test/**/*.ts"]
+}

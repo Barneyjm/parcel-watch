@@ -1,0 +1,23 @@
+{
+  "name": "parcel-watch",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Stall and exception detector for subthreads orders fulfilled by Printify",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.scripts.json",
+    "spike": "vite-node scripts/spike-tracking.ts",
+    "backfill": "vite-node scripts/backfill.ts"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250620.0",
+    "@types/node": "^26.1.2",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.8",
+    "wrangler": "^3.95.0"
+  }
+}

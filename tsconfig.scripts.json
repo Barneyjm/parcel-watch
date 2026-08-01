@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM"],
+    "types": ["node"]
+  },
+  // Only the entrypoints; the src modules they reach are pulled in by import
+  // resolution. None of those touch Worker-only globals like KVNamespace.
+  "include": ["scripts/**/*.ts"]
+}
